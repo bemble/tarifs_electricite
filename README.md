@@ -18,7 +18,7 @@ Format:
 
 Tarif Bleu EDF pour les particuliers, [grille tarifaire](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf).
 
-Dernière mise à jour: 1 août 2025
+Dernière mise à jour: 1 août 2026
 
 ## Utilisation
 
