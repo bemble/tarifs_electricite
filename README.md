@@ -28,9 +28,11 @@ Dernière mise à jour: 1 août 2026
 python3 scripts/update_tarifs.py
 ```
 
-Le script n'a pas de dépendance. Il récupère la grille en vigueur à la date du jour (ou à celle passée avec `--date AAAA-MM-JJ`) et réécrit `edf_bleu.json` ainsi que la date ci-dessus.
+Le script n'a pas de dépendance. Il récupère la grille en vigueur à la date du jour (ou à celle passée avec `--date AAAA-MM-JJ`) et réécrit `edf_bleu.json`. Il met aussi à jour la ligne « Dernière mise à jour » ci-dessus avec la date d'entrée en vigueur de la grille.
 
-Un workflow GitHub Actions le lance chaque lundi. Si les tarifs ont changé, il ouvre une pull request et la merge aussitôt. Avant d'écrire quoi que ce soit, le script vérifie que les données sont cohérentes (puissances présentes, prix du kWh entre 0,05 et 2 €, abonnements entre 50 et 2 000 € et croissants avec la puissance) ; sinon il s'arrête et le workflow échoue.
+Avant d'écrire quoi que ce soit, le script vérifie que les données sont cohérentes : puissances présentes, prix du kWh entre 0,05 et 2 €, abonnements entre 50 et 2 000 € et croissants avec la puissance. Sinon, il s'arrête sans rien modifier.
+
+Un workflow GitHub Actions le lance chaque lundi. Si les tarifs ont changé et que les vérifications passent, il crée une pull request avec le nouveau `edf_bleu.json` et le README mis à jour, puis la merge automatiquement. Si quelque chose ne va pas, le workflow échoue et GitHub prévient par e-mail ; rien n'est publié.
 
 ## Utilisation
 
