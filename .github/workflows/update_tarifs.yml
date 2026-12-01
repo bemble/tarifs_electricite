@@ -19,7 +19,7 @@ jobs:
         id: update
         run: echo "start=$(python3 scripts/update_tarifs.py)" >> "$GITHUB_OUTPUT"
 
-      - name: Ouvrir une pull request si les tarifs ont changé
+      - name: Ouvrir et merger une pull request si les tarifs ont changé
         env:
           GH_TOKEN: ${{ github.token }}
           START: ${{ steps.update.outputs.start }}
@@ -31,8 +31,8 @@ jobs:
           git diff
           branch="bleu_${START//-/}"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "La branche $branch existe déjà, pull request déjà ouverte."
-            exit 0
+            echo "La branche $branch existe déjà : une pull request n'a pas pu être mergée, à vérifier."
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,4 +41,5 @@ jobs:
           git push -u origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "update tarifs bleu $START" \
-            --body "Tarifs régénérés depuis les [données de la CRE](https://www.data.gouv.fr/fr/datasets/5d31900f8b4c41338237ac8f/) (grille en vigueur depuis le $START). À vérifier avec la [grille EDF](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf) avant de merger."
+            --body "Tarifs régénérés depuis les [données de la CRE](https://www.data.gouv.fr/fr/datasets/5d31900f8b4c41338237ac8f/) (grille en vigueur depuis le $START). Mergée automatiquement après validation par le script ; [grille EDF](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf) pour comparaison."
+          gh pr merge "$branch" --merge --delete-branch

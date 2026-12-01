@@ -109,6 +109,38 @@ def current_grid(rows, today):
     return best
 
 
+# Garde-fous : les tarifs sont publiés sans relecture, on refuse d'écrire des
+# données qui sortent de ces bornes (le workflow échoue et prévient par e-mail).
+REQUIRED_POWERS = {
+    "base": [3, 6, 9, 12, 15],
+    "hc": [3, 6, 9, 12, 15, 18, 24, 30, 36],
+    "tempo": [6, 9, 12, 15, 18, 24, 30, 36],
+}
+KWH_RANGE = (Decimal("0.05"), Decimal("2"))
+ABONNEMENT_RANGE = (Decimal("50"), Decimal("2000"))
+
+
+def validate(data):
+    errors = []
+    for option, powers in REQUIRED_POWERS.items():
+        entries = data.get(option, {})
+        missing = [p for p in powers if f"{p}kva" not in entries]
+        if missing:
+            errors.append(f"{option} : puissances manquantes {missing}")
+        previous = None
+        for power, entry in entries.items():
+            abo = entry["abonnement_annuel"]
+            if not ABONNEMENT_RANGE[0] <= abo <= ABONNEMENT_RANGE[1]:
+                errors.append(f"{option} {power} : abonnement {abo} € hors bornes")
+            if previous is not None and abo <= previous:
+                errors.append(f"{option} {power} : abonnement {abo} € non croissant")
+            previous = abo
+            for key, value in entry.items():
+                if key.startswith("prix_kwh") and not KWH_RANGE[0] <= value <= KWH_RANGE[1]:
+                    errors.append(f"{option} {power} : {key} = {value} €/kWh hors bornes")
+    return errors
+
+
 def build(today):
     data, starts = {}, set()
     tables = fetch_tables()
@@ -151,6 +183,9 @@ def main():
     args = parser.parse_args()
 
     data, start = build(args.date)
+    errors = validate(data)
+    if errors:
+        sys.exit("Données incohérentes, rien n'a été écrit :\n- " + "\n- ".join(errors))
     JSON_PATH.write_text(render(data), encoding="utf-8")
 
     label = f"{start.day} {MOIS[start.month - 1]} {start.year}"
