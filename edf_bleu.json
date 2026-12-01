@@ -1,34 +1,30 @@
 {
     "base": {
-        "3kva":  { "abonnement_annuel": 145.56, "prix_kwh": 0.2001},
-        "6kva":  { "abonnement_annuel": 190.32, "prix_kwh": 0.2001},
-        "9kva":  { "abonnement_annuel": 238.56, "prix_kwh": 0.1985},
-        "12kva": { "abonnement_annuel": 285.12, "prix_kwh": 0.1985},
-        "15kva": { "abonnement_annuel": 328.80, "prix_kwh": 0.1985},
-        "18kva": { "abonnement_annuel": 373.68, "prix_kwh": 0.1985},
-        "24kva": { "abonnement_annuel": 469.68, "prix_kwh": 0.1985},
-        "30kva": { "abonnement_annuel": 557.64, "prix_kwh": 0.1985},
-        "36kva": { "abonnement_annuel": 646.56, "prix_kwh": 0.1985}
+        "3kva":  { "abonnement_annuel": 145.76, "prix_kwh": 0.2001 },
+        "6kva":  { "abonnement_annuel": 190.81, "prix_kwh": 0.2001 },
+        "9kva":  { "abonnement_annuel": 239.84, "prix_kwh": 0.1985 },
+        "12kva": { "abonnement_annuel": 286.86, "prix_kwh": 0.1985 },
+        "15kva": { "abonnement_annuel": 330.57, "prix_kwh": 0.1985 }
     },
     "hc": {
-        "3kva":  { "abonnement_annuel": 145.56, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "6kva":  { "abonnement_annuel": 190.32, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "9kva":  { "abonnement_annuel": 238.56, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "12kva": { "abonnement_annuel": 285.12, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "15kva": { "abonnement_annuel": 328.80, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "18kva": { "abonnement_annuel": 373.68, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "24kva": { "abonnement_annuel": 469.68, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "30kva": { "abonnement_annuel": 557.64, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589},
-        "36kva": { "abonnement_annuel": 646.56, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589}
+        "3kva":  { "abonnement_annuel": 145.76, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "6kva":  { "abonnement_annuel": 190.81, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "9kva":  { "abonnement_annuel": 239.84, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "12kva": { "abonnement_annuel": 286.86, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "15kva": { "abonnement_annuel": 330.57, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "18kva": { "abonnement_annuel": 375.80, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "24kva": { "abonnement_annuel": 473.16, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "30kva": { "abonnement_annuel": 561.43, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
+        "36kva": { "abonnement_annuel": 650.69, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 }
     },
     "tempo": {
-        "6kva":  { "abonnement_annuel": 189.60, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "9kva":  { "abonnement_annuel": 236.40, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "12kva": { "abonnement_annuel": 282.00, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "15kva": { "abonnement_annuel": 324.12, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "18kva": { "abonnement_annuel": 368.28, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "24kva": { "abonnement_annuel": 458.52, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "30kva": { "abonnement_annuel": 549.84, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
-        "36kva": { "abonnement_annuel": 645.12, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 }
+        "6kva":  { "abonnement_annuel": 189.98, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "9kva":  { "abonnement_annuel": 237.34, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "12kva": { "abonnement_annuel": 283.21, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "15kva": { "abonnement_annuel": 325.28, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "18kva": { "abonnement_annuel": 369.49, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "24kva": { "abonnement_annuel": 460.41, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "30kva": { "abonnement_annuel": 552.48, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 },
+        "36kva": { "abonnement_annuel": 649.02, "prix_kwh_hc_bleu": 0.1356, "prix_kwh_hp_bleu": 0.1654, "prix_kwh_hc_blanc": 0.1536, "prix_kwh_hp_blanc": 0.1921, "prix_kwh_hc_rouge": 0.1615, "prix_kwh_hp_rouge": 0.7295 }
     }
 }

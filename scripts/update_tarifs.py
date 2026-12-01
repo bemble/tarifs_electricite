@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Régénère edf_bleu.json à partir des données ouvertes de la CRE.
+
+Source : « Historique des tarifs réglementés de vente d'électricité pour les
+consommateurs résidentiels » (CRE, data.gouv.fr, jeu 5d31900f8b4c41338237ac8f).
+Chaque CSV contient l'historique complet ; on garde, pour chaque puissance, la
+grille en vigueur aujourd'hui (la plus récente dont DATE_DEBUT <= aujourd'hui).
+
+Usage : python3 scripts/update_tarifs.py [--date AAAA-MM-JJ]
+
+Aucune dépendance hors bibliothèque standard. Écrit edf_bleu.json et la date
+du README, puis affiche la date d'entrée en vigueur de la grille.
+"""
+
+import argparse
+import csv
+import io
+import re
+import sys
+import urllib.request
+from datetime import date, datetime
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JSON_PATH = ROOT / "edf_bleu.json"
+README_PATH = ROOT / "README.md"
+
+CRE_URL = "https://www.cre.fr/fileadmin/Documents/Open_data/Marches_de_detail/{}.csv"
+
+# option JSON -> (fichier CRE, {clé JSON: colonne CRE})
+OPTIONS = {
+    "base": ("Option_Base", {
+        "prix_kwh": "PART_VARIABLE_TTC",
+    }),
+    "hc": ("Option_HPHC", {
+        "prix_kwh_hp": "PART_VARIABLE_HP_TTC",
+        "prix_kwh_hc": "PART_VARIABLE_HC_TTC",
+    }),
+    "tempo": ("Option_Tempo", {
+        "prix_kwh_hc_bleu": "PART_VARIABLE_HCBleu_TTC",
+        "prix_kwh_hp_bleu": "PART_VARIABLE_HPBleu_TTC",
+        "prix_kwh_hc_blanc": "PART_VARIABLE_HCBlanc_TTC",
+        "prix_kwh_hp_blanc": "PART_VARIABLE_HPBlanc_TTC",
+        "prix_kwh_hc_rouge": "PART_VARIABLE_HCRouge_TTC",
+        "prix_kwh_hp_rouge": "PART_VARIABLE_HPRouge_TTC",
+    }),
+}
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+        "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def fetch_rows(name):
+    req = urllib.request.Request(CRE_URL.format(name),
+                                 headers={"User-Agent": "tarifs_electricite-updater"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        text = resp.read().decode("utf-8-sig")
+    return list(csv.DictReader(io.StringIO(text), delimiter=";"))
+
+
+def parse_date(s):
+    return datetime.strptime(s.strip(), "%d/%m/%Y").date()
+
+
+def dec(s, places):
+    return Decimal(s.strip().replace(",", ".")).quantize(
+        Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def current_grid(rows, today):
+    """Pour chaque puissance, la ligne la plus récente déjà en vigueur."""
+    best = {}
+    for row in rows:
+        start = parse_date(row["DATE_DEBUT"])
+        end = row["DATE_FIN"].strip()
+        if start > today or (end and parse_date(end) < today):
+            continue
+        p = int(row["P_SOUSCRITE"])
+        if p not in best or start > parse_date(best[p]["DATE_DEBUT"]):
+            best[p] = row
+    return best
+
+
+def build(today):
+    data, starts = {}, set()
+    for option, (filename, columns) in OPTIONS.items():
+        grid = current_grid(fetch_rows(filename), today)
+        if not grid:
+            sys.exit(f"Aucune grille en vigueur trouvée dans {filename}.csv")
+        data[option] = {}
+        for p in sorted(grid):
+            row = grid[p]
+            starts.add(parse_date(row["DATE_DEBUT"]))
+            entry = {"abonnement_annuel": dec(row["PART_FIXE_TTC"], 2)}
+            for key, col in columns.items():
+                entry[key] = dec(row[col], 4)
+            data[option][f"{p}kva"] = entry
+    return data, max(starts)
+
+
+def render(data):
+    """Même mise en forme que le fichier historique : une puissance par ligne."""
+    out = ["{"]
+    options = list(data.items())
+    for i, (option, powers) in enumerate(options):
+        out.append(f'    "{option}": {{')
+        items = list(powers.items())
+        for j, (power, entry) in enumerate(items):
+            fields = ", ".join(f'"{k}": {v}' for k, v in entry.items())
+            comma = "," if j < len(items) - 1 else ""
+            key = f'"{power}":'
+            out.append(f"        {key:<8} {{ {fields} }}{comma}")
+        out.append("    }" + ("," if i < len(options) - 1 else ""))
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--date", type=date.fromisoformat, default=date.today(),
+                        help="date de référence (par défaut : aujourd'hui)")
+    args = parser.parse_args()
+
+    data, start = build(args.date)
+    JSON_PATH.write_text(render(data), encoding="utf-8")
+
+    label = f"{start.day} {MOIS[start.month - 1]} {start.year}"
+    readme = README_PATH.read_text(encoding="utf-8")
+    readme = re.sub(r"Dernière mise à jour: .*", f"Dernière mise à jour: {label}", readme)
+    README_PATH.write_text(readme, encoding="utf-8")
+
+    print(start.isoformat())
+
+
+if __name__ == "__main__":
+    main()

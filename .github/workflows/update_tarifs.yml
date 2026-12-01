@@ -1,0 +1,44 @@
+name: Mise à jour des tarifs
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # chaque lundi à 7h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Régénérer les tarifs depuis la CRE
+        id: update
+        run: echo "start=$(python3 scripts/update_tarifs.py)" >> "$GITHUB_OUTPUT"
+
+      - name: Ouvrir une pull request si les tarifs ont changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START: ${{ steps.update.outputs.start }}
+        run: |
+          if git diff --quiet; then
+            echo "Tarifs inchangés."
+            exit 0
+          fi
+          git diff
+          branch="bleu_${START//-/}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "La branche $branch existe déjà, pull request déjà ouverte."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "update tarifs bleu $START"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "update tarifs bleu $START" \
+            --body "Tarifs régénérés depuis les [données de la CRE](https://www.data.gouv.fr/fr/datasets/5d31900f8b4c41338237ac8f/) (grille en vigueur depuis le $START). À vérifier avec la [grille EDF](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf) avant de merger."

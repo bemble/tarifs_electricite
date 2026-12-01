@@ -16,9 +16,21 @@ Format:
 
 ## edf_bleu.json
 
-Tarif Bleu EDF pour les particuliers, [grille tarifaire](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf).
+Tarif Bleu EDF pour les particuliers ([grille tarifaire](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf)).
+
+Les données sont générées à partir de l'[historique des tarifs réglementés publié par la CRE](https://www.data.gouv.fr/fr/datasets/5d31900f8b4c41338237ac8f/). L'abonnement annuel est celui de la CRE ; il peut différer de quelques centimes du prix mensuel EDF × 12. L'option Base n'est disponible que de 3 à 15 kVA.
 
 Dernière mise à jour: 1 août 2026
+
+### Mise à jour
+
+```sh
+python3 scripts/update_tarifs.py
+```
+
+Le script n'a pas de dépendance. Il récupère la grille en vigueur à la date du jour (ou à celle passée avec `--date AAAA-MM-JJ`) et réécrit `edf_bleu.json` ainsi que la date ci-dessus.
+
+Un workflow GitHub Actions le lance chaque lundi et ouvre une pull request si les tarifs ont changé.
 
 ## Utilisation
 
