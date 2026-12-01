@@ -4,7 +4,7 @@
         "6kva":  { "abonnement_annuel": 190.81, "prix_kwh": 0.2001 },
         "9kva":  { "abonnement_annuel": 239.84, "prix_kwh": 0.1985 },
         "12kva": { "abonnement_annuel": 286.86, "prix_kwh": 0.1985 },
-        "15kva": { "abonnement_annuel": 330.57, "prix_kwh": 0.1985 }
+        "15kva": { "abonnement_annuel": 330.00, "prix_kwh": 0.1985 }
     },
     "hc": {
         "3kva":  { "abonnement_annuel": 145.76, "prix_kwh_hp": 0.2142, "prix_kwh_hc": 0.1589 },
